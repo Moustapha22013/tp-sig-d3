@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Partie 1 : la carte des opportunités d'emploi en Mauritanie</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <p class="surtitre">Où sont les opportunités ? · Recensement 2023</p>
+  <h1 id="titre">En 2023, l'Inchiri et le Tiris Zemmour ont les plus forts taux d'occupation, devant Nouakchott Ouest et Dakhlet Nouadhibou</h1>
+  <p class="sous-titre" id="sous-titre">Taux d'occupation : part des personnes de 14 à 64 ans qui déclarent occuper un emploi,
+    en % de toute la population de 14-64 ans (actifs et inactifs), par wilaya, recensement RGPH 2023.</p>
+  <p id="etat" role="status">Chargement des données…</p>
+  <div id="erreur" role="alert"></div>
+
+  <div class="commandes">
+    <span><span class="etiquette-groupe">Classification</span>
+      <span class="groupe" id="choix-methode" role="group" aria-label="Méthode de classification"></span></span>
+  </div>
+
+  <div class="grille">
+    <div class="panneau" id="carte"></div>
+    <div class="panneau">
+      <div id="legende"></div>
+      <h3>À retenir</h3>
+      <p id="a-retenir"></p>
+      <p class="note">Projection Equal Earth (aires égales) : la surface colorée de chaque wilaya est proportionnelle à sa surface réelle.
+        Pas d'échelle graphique : sur une carte du pays entier en Equal Earth, l'échelle linéaire varie avec la latitude et la direction,
+        et une barre ferait croire à une précision inutile ici. Pas de flèche du nord : le nord est en haut, comme sur toute carte du pays.</p>
+    </div>
+  </div>
+  <p class="source" id="source"></p>
+
+  <details>
+    <summary>Annexe technique : jointures, mesures, seuils</summary>
+    <h3>Tâche 1.2 : jointure attributaire</h3>
+    <div id="controles"></div>
+    <h3>Tâche 1.3 : jointure spatiale des établissements OpenStreetMap</h3>
+    <div class="tableau-defilant" id="spatial"></div>
+    <h3>Tâche 1.4 : quatre mesures pour deux wilayas</h3>
+    <div class="tableau-defilant" id="mesures"></div>
+    <h3>Tâche 1.5 : seuils des trois classifications (5 classes)</h3>
+    <div class="tableau-defilant" id="seuils"></div>
+  </details>
+
+  <script>
+    // Ouverte par un double-clic (file://), la page ne peut pas lire data/ : on le dit tout de suite.
+    if (location.protocol === "file:") {
+      const e = document.getElementById("etat");
+      e.style.cssText = "background:#fff4ed;border-color:#9a3412;color:#9a3412";
+      e.innerHTML = "<b>Ouvrez cette page avec un serveur local</b> (Live Server, ou <code>python -m http.server 8000</code> à la racine du TP), puis http://localhost:8000/starter/partie1.html. En double-cliquant, le navigateur bloque la lecture des données.";
+    }
+  </script>
+  <script src="../lib/d3.v7.9.0.min.js"></script>
+  <script src="../lib/jenks.js"></script>
+  <script src="../lib/geo_utils.js"></script>
+  <script type="module" src="partie1.js"></script>
+</body>
+</html>

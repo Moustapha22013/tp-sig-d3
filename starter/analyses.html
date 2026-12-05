@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Analyses complémentaires : cartographie avancée, brossage, récit guidé, qualité des données</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <p class="surtitre">Où sont les opportunités ? · Analyses complémentaires · RGPH 2023</p>
+  <h1>D'autres façons de montrer, de relier, de raconter et de vérifier</h1>
+  <p class="sous-titre">Même jointure vérifiée que les parties 1 et 2 (15 wilayas, ligne Total à part).
+    <a href="partie1.html">Partie 1</a> · <a href="partie2.html">Partie 2</a></p>
+  <nav class="sommaire">
+    <a href="#a2">Bivariée</a> · <a href="#a3">Dorling</a> · <a href="#b">Brossage</a> ·
+    <a href="#b3">Femmes / hommes</a> · <a href="#c">Récit guidé</a> · <a href="#d1">Points hors pays</a> ·
+    <a href="#d2">P-codes</a> · <a href="#d3">EDS</a>
+  </nav>
+  <p id="etat" role="status">Chargement des données…</p>
+  <div id="erreur" role="alert"></div>
+
+  <!-- ===================== CARTOGRAPHIE AVANCÉE ===================== -->
+  <h2 id="a2">Carte bivariée 3 × 3 : chômage et activité</h2>
+  <p class="sous-titre">Taux de chômage et taux d'activité des 14-64 ans, en %, par wilaya, recensement 2023.
+    Classes : terciles de chaque indicateur (seuils annoncés dans la légende).</p>
+  <div class="grille">
+    <div class="panneau" id="a2-carte"></div>
+    <div class="panneau"><div id="a2-legende"></div><p id="a2-texte"></p></div>
+  </div>
+
+  <h2 id="a3">Cartogramme de Dorling : un cercle par wilaya</h2>
+  <p class="sous-titre">Aire du cercle proportionnelle à la population de 14-64 ans ; couleur : taux d'occupation (mêmes classes Jenks
+    que la partie 1). Cercles écartés avec <code>d3.forceSimulation</code> et <code>d3.forceCollide</code>, attirés vers le centre de leur wilaya.</p>
+  <div class="grille">
+    <div class="panneau" id="a3-carte"></div>
+    <div class="panneau"><div id="a3-legende"></div><div id="a3-texte"></div></div>
+  </div>
+
+  <!-- ===================== VUES LIÉES ===================== -->
+  <h2 id="b">Vues liées et brossage</h2>
+  <p>Tracez un rectangle dans le nuage (glisser avec la souris ou le doigt) : les wilayas sélectionnées sont surlignées sur la carte,
+    dans les barres et dans les petits multiples ci-dessous. Survol et clic restent liés comme dans la partie 2.
+    <button class="lien-bouton" type="button" id="b-exemple">Exemple : les wilayas les moins diplômées (&lt; 1 %)</button>
+    <button class="lien-bouton" type="button" id="b-effacer">Effacer la sélection</button></p>
+  <p id="b-texte" class="avertissement" aria-live="polite"></p>
+  <div class="grille">
+    <div class="panneau" id="b-nuage"></div>
+    <div class="panneau" id="b-carte"></div>
+  </div>
+  <div class="panneau" id="b-barres"></div>
+
+  <h2 id="b3">Petits multiples : femmes et hommes</h2>
+  <p class="sous-titre">Taux d'activité et taux de chômage des 14-64 ans par sexe, recensement 2023. Les deux cartes d'une même ligne
+    partagent la même échelle de couleur (intervalles égaux sur les valeurs femmes et hommes réunies) et la même sélection que le nuage.</p>
+  <div class="multiples" id="b3-grille"></div>
+  <div id="b3-texte"></div>
+
+  <!-- ===================== RÉCIT GUIDÉ ===================== -->
+  <h2 id="c">Récit guidé : annotations, étapes, défilement</h2>
+  <p>Faites défiler le texte de droite (ou utilisez « Précédent / Suivant ») : chaque étape change la carte. La dernière vous rend la main.</p>
+  <div class="scrolly">
+    <figure class="scrolly-figure panneau">
+      <div class="commandes">
+        <span class="groupe"><button type="button" id="c-prec">← Précédent</button><button type="button" id="c-suiv">Suivant →</button></span>
+        <span id="c-numero" class="note" aria-live="polite"></span>
+      </div>
+      <div class="commandes" id="c-libre" hidden>
+        <span><span class="etiquette-groupe">Indicateur</span><span class="groupe" id="c-indicateur"></span></span>
+        <span><span class="etiquette-groupe">Mesure</span><span class="groupe" id="c-mesure"></span></span>
+      </div>
+      <div id="c-carte"></div>
+      <div id="c-legende"></div>
+    </figure>
+    <div class="scrolly-etapes" id="c-etapes"></div>
+  </div>
+
+  <!-- ===================== QUALITÉ DES DONNÉES ===================== -->
+  <h2 id="d1">Points hors du pays</h2>
+  <div class="grille">
+    <div class="panneau" id="d1-carte"></div>
+    <div class="panneau" id="d1-texte"></div>
+  </div>
+
+  <h2 id="d2">Population 2022 : jointure par P-code ou par nom ?</h2>
+  <div id="d2-texte"></div>
+  <div class="panneau tableau-defilant" id="d2-table"></div>
+  <h3>Population 2022 (projection COD-PS) et 2023 (recensement)</h3>
+  <div class="panneau tableau-defilant" id="d2-pop"></div>
+
+  <h2 id="d3">Une variable de l'EDS, cartographiée honnêtement</h2>
+  <p class="sous-titre">Femmes de 15 à 49 ans ayant utilisé internet au cours des 12 derniers mois, en %, EDS 2019-2021
+    (enquête par échantillon : 14 régions d'enquête pour 15 wilayas).</p>
+  <div class="grille">
+    <div class="panneau" id="d3-carte"></div>
+    <div class="panneau"><div id="d3-legende"></div><div class="tableau-defilant" id="d3-table"></div></div>
+  </div>
+
+  <p class="source" id="source"></p>
+
+  <script>
+    if (location.protocol === "file:") {
+      const e = document.getElementById("etat");
+      e.style.cssText = "background:#fff4ed;border-color:#9a3412;color:#9a3412";
+      e.innerHTML = "<b>Ouvrez cette page avec un serveur local</b> (Live Server, ou <code>python -m http.server 8000</code> à la racine du TP), puis http://localhost:8000/starter/analyses.html.";
+    }
+  </script>
+  <script src="../lib/d3.v7.9.0.min.js"></script>
+  <script src="../lib/jenks.js"></script>
+  <script src="../lib/geo_utils.js"></script>
+  <script type="module" src="analyses.js"></script>
+</body>
+</html>

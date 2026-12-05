@@ -1,0 +1,13 @@
+# Not published: reference solution, the TP handout, raw sources and tooling
+part2_visualisation.html
+TP_SIG_D3.pdf
+data/raw
+data/interim
+scripts
+tools
+.venv
+__pycache__
+.env*
+.vercel
+# Draft report (answers): keep it off the public site
+rapport.md

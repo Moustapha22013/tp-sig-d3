@@ -1,0 +1,12 @@
+.vercel
+.env*
+
+# Not part of the submission
+part2_visualisation.html
+node_modules/
+__pycache__/
+.venv/
+# Unused helpers of unknown origin (not used by the pages)
+starter/carte.js
+starter/donnees.js
+starter/interface.css

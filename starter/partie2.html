@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Partie 2 : où sont les opportunités d'emploi en Mauritanie ?</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <p class="surtitre">Où sont les opportunités ? · Récit interactif · RGPH 2023</p>
+  <h1>Les meilleures chances d'emploi sont au nord et sur la côte, mais la plupart des emplois et des chômeurs sont à Nouakchott et dans le sud-est</h1>
+  <p id="etat" role="status">Chargement des données…</p>
+  <div id="erreur" role="alert"></div>
+
+  <!-- 1. Question centrale -->
+  <h2>1. La question</h2>
+  <p>Un organisme public chargé de l'emploi veut savoir où concentrer ses efforts. Où un adulte mauritanien
+    a-t-il le plus de chances d'avoir un emploi, et où se trouvent les personnes qui en cherchent un ?</p>
+
+  <!-- 2. Contexte -->
+  <h2>2. Le contexte</h2>
+  <p id="contexte"></p>
+
+  <!-- 3. Première observation + 4. Exploration -->
+  <h2>3. Première observation : le taux d'occupation par wilaya</h2>
+  <p id="observation"></p>
+  <div class="commandes">
+    <span><span class="etiquette-groupe">Indicateur</span><span class="groupe" id="choix-indicateur" role="group" aria-label="Indicateur"></span></span>
+    <span><span class="etiquette-groupe">Mesure</span><span class="groupe" id="choix-mesure" role="group" aria-label="Taux ou effectifs"></span></span>
+    <span><span class="etiquette-groupe">Milieu</span><span class="groupe" id="choix-milieu" role="group" aria-label="Milieu de résidence"></span></span>
+  </div>
+  <p class="sous-titre" id="titre-vue" aria-live="polite"></p>
+  <div id="avertissement" class="avertissement" hidden></div>
+  <div class="grille">
+    <div class="panneau">
+      <div id="vue-carte"></div>
+      <div id="legende"></div>
+    </div>
+    <div class="panneau">
+      <div id="vue-barres"></div>
+      <p class="note">Barres triées de la plus grande à la plus petite valeur ; même échelle de couleur que la carte.
+        Trait pointillé : valeur nationale (ligne « Total » du recensement), pas la moyenne des 15 wilayas.</p>
+    </div>
+  </div>
+
+  <h2>4. Explorer : comparer deux wilayas</h2>
+  <p>Survolez ou parcourez au clavier (Tab) une wilaya sur la carte, les barres ou le nuage ; cliquez (ou Entrée) pour la
+    sélectionner, puis une deuxième pour les comparer. Un troisième clic remplace la plus ancienne ; recliquer désélectionne.</p>
+  <div class="panneau tableau-defilant" id="comparaison"></div>
+
+  <!-- 5. Contre-exemple -->
+  <h2>5. Contre-exemple : mon titre tient-il ?</h2>
+  <p id="contre-texte"></p>
+  <div class="commandes">
+    <span><span class="etiquette-groupe">Axe vertical</span><span class="groupe" id="choix-nuage" role="group" aria-label="Axe vertical du nuage"></span></span>
+  </div>
+  <div class="grille">
+    <div class="panneau"><div id="vue-nuage"></div></div>
+    <div class="panneau" id="contre-lecture"></div>
+  </div>
+
+  <!-- 6. Conclusion -->
+  <h2>6. Conclusion</h2>
+  <div id="conclusion"></div>
+  <p class="source" id="source"></p>
+
+  <div id="infobulle" role="tooltip"></div>
+
+  <script>
+    if (location.protocol === "file:") {
+      const e = document.getElementById("etat");
+      e.style.cssText = "background:#fff4ed;border-color:#9a3412;color:#9a3412";
+      e.innerHTML = "<b>Ouvrez cette page avec un serveur local</b> (Live Server, ou <code>python -m http.server 8000</code> à la racine du TP), puis http://localhost:8000/starter/partie2.html. En double-cliquant, le navigateur bloque la lecture des données.";
+    }
+  </script>
+  <script src="../lib/d3.v7.9.0.min.js"></script>
+  <script src="../lib/jenks.js"></script>
+  <script src="../lib/geo_utils.js"></script>
+  <script type="module" src="partie2.js"></script>
+</body>
+</html>
